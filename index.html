@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VGC 手繪圖鑑：封面、海報與學習圖卡</title>
+  <meta name="claude:search" content="寶可夢 VGC 雙打戰術的手繪水彩圖鑑展示頁，收錄封面、晴天對雨天海報、戲法空間對順風學習圖卡三件作品。點上方縮圖切換作品，文字直接寫在插圖的框裡。深色畫桌背景，作品用紙膠帶貼著，手機與桌機都能看。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #2a2d29;
+      --desk-2: #33372f;
+      --desk-text: #ebe4d4;
+      --desk-muted: #aea791;
+      --ink: #3a2c22;
+      --ink-soft: #6a5646;
+      --sun: #c0542c;
+      --rain: #2c6491;
+      --trick: #6a4a8e;
+      --wind: #2d6b50;
+      --grass: #3d7a3a;
+      --tape: rgba(222, 205, 160, 0.78);
+      --hand: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", serif;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 30%, var(--desk-2), var(--desk) 70%);
+      color: var(--desk-text);
+      font-family: var(--sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 28px 64px;
+    }
+
+    /* ===== 頁首 ===== */
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--hand);
+      font-weight: 700;
+      font-size: clamp(2rem, 4.4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+    }
+    .masthead p {
+      margin: 6px 0 0;
+      color: var(--desk-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ===== 縮圖分頁 ===== */
+    .thumbs {
+      display: flex;
+      gap: 14px;
+    }
+    .thumb {
+      font: inherit;
+      color: var(--desk-muted);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .thumb-img {
+      display: block;
+      height: 64px;
+      border-radius: 3px;
+      outline: 2px solid transparent;
+      outline-offset: 3px;
+      opacity: 0.55;
+      transition: opacity 0.2s, outline-color 0.2s;
+    }
+    .thumb-img.wide { width: 114px; object-fit: cover; }
+    .thumb-img.tall { width: 48px; object-fit: cover; }
+    .thumb span { font-size: 0.8rem; font-weight: 500; }
+    .thumb:hover .thumb-img { opacity: 0.85; }
+    .thumb[aria-selected="true"] { color: var(--desk-text); }
+    .thumb[aria-selected="true"] .thumb-img { opacity: 1; outline-color: var(--tape); }
+    .thumb:focus-visible { outline: none; }
+    .thumb:focus-visible .thumb-img { outline-color: #f2c66d; opacity: 1; }
+
+    /* ===== 作品 ===== */
+    .piece[hidden] { display: none; }
+    .piece {
+      margin: 0;
+      display: grid;
+      gap: 28px;
+      justify-items: center;
+    }
+    .piece.is-entering .sheet-wrap {
+      animation: settle 0.45s cubic-bezier(.2,.7,.3,1);
+    }
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(10px) rotate(var(--tilt)); }
+      to   { opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
+    }
+
+    .sheet-wrap {
+      --tilt: -0.6deg;
+      position: relative;
+      width: 100%;
+      transform: rotate(var(--tilt));
+    }
+    .piece-poster .sheet-wrap { --tilt: 0.5deg; max-width: 560px; }
+    .piece-card .sheet-wrap { --tilt: -0.4deg; max-width: 560px; }
+
+    /* 紙膠帶 */
+    .sheet-wrap::before,
+    .sheet-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: clamp(70px, 14%, 120px);
+      height: clamp(18px, 3.2%, 28px);
+      background: var(--tape);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .sheet-wrap::before { top: -10px; left: 7%; transform: rotate(-7deg); }
+    .sheet-wrap::after  { top: -10px; right: 7%; transform: rotate(6deg); }
+    .piece-poster .sheet-wrap::before,
+    .piece-card .sheet-wrap::before { top: -8px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+    .piece-poster .sheet-wrap::after,
+    .piece-card .sheet-wrap::after { display: none; }
+
+    .sheet {
+      --cq: 1cqw;
+      container-type: inline-size;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
+      width: 100%;
+      color: var(--ink);
+      font-family: var(--hand);
+    }
+    .sheet > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .slot {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ----- 封面：文字放在左側留白 ----- */
+    /* 左側留白 = 書名區：上方大書名，下方說明貼齊左下角（右邊開始有草地，寬度收窄） */
+    .cover-copy {
+      position: absolute;
+      left: 6.5%;
+      top: 9%;
+      bottom: 9%;
+      width: 38%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-copy h2 {
+      margin: 0;
+      font-weight: 700;
+      font-size: calc(var(--cq) * 7.6);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--grass);
+    }
+    .cover-copy h2 span { display: block; }
+    .cover-copy h2 .en { font-size: 0.72em; color: var(--ink); letter-spacing: 0.08em; }
+    .cover-copy .vol {
+      margin: 0 0 calc(var(--cq) * 1.2);
+      font-size: calc(var(--cq) * 1.9);
+      color: var(--ink-soft);
+      letter-spacing: 0.12em;
+    }
+    .cover-copy .lede {
+      margin: 0;
+      font-size: calc(var(--cq) * 2);
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .cover-copy .lede b { color: var(--ink); font-weight: 700; }
+    .stamps { display: flex; gap: calc(var(--cq) * 1); margin-top: calc(var(--cq) * 2.4); }
+    .stamp {
+      font-size: calc(var(--cq) * 1.6);
+      font-weight: 700;
+      padding: calc(var(--cq) * 0.35) calc(var(--cq) * 1.2);
+      border: calc(var(--cq) * 0.18) solid currentColor;
+      border-radius: calc(var(--cq) * 0.5);
+      transform: rotate(-2deg);
+    }
+    .stamp + .stamp { transform: rotate(1.5deg); }
+
+    /* ----- 3:4 作品共用的框位（依原圖 1792×2400 量測） ----- */
+    .slot-top    { left: 4.4%; width: 91.3%; top: 3%;    height: 16.8%; padding: 0 calc(var(--cq) * 4); }
+    .slot-bottom { left: 4.4%; width: 91.3%; top: 80.9%; height: 15.7%; padding: 0 calc(var(--cq) * 3); }
+    .slot-bl     { left: 4.4%; width: 44.2%; top: 80.9%; height: 15.7%; }
+    .slot-br     { left: 51.4%; width: 44.3%; top: 80.9%; height: 15.7%; }
+
+    /* 海報 */
+    .poster-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: calc(var(--cq) * 9.5);
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+    }
+    .poster-title .sun { color: var(--sun); }
+    .poster-title .rain { color: var(--rain); }
+    .poster-title .vs {
+      font-size: 0.5em;
+      color: var(--ink-soft);
+      margin: 0 0.35em;
+      vertical-align: 0.25em;
+    }
+    .poster-sub { margin-top: calc(var(--cq) * 1.4); font-size: calc(var(--cq) * 3.1); color: var(--ink-soft); }
+
+    .duel {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: 100%;
+      gap: calc(var(--cq) * 2);
+    }
+    .duel .side { display: flex; flex-direction: column; align-items: center; gap: calc(var(--cq) * 1); }
+    .duel .slogan { font-size: calc(var(--cq) * 4.6); font-weight: 700; line-height: 1.25; }
+    .duel .pair { font-family: var(--sans); font-size: calc(var(--cq) * 2.5); font-weight: 500; color: var(--ink-soft); }
+    .duel .sun .slogan { color: var(--sun); }
+    .duel .rain .slogan { color: var(--rain); }
+    .duel .split {
+      width: calc(var(--cq) * 0.25);
+      align-self: stretch;
+      margin: calc(var(--cq) * 1) 0;
+      background: repeating-linear-gradient(var(--ink-soft) 0 calc(var(--cq) * 1.2), transparent calc(var(--cq) * 1.2) calc(var(--cq) * 2.2));
+    }
+
+    /* 學習圖卡 */
+    .card-tag {
+      font-size: calc(var(--cq) * 2.7);
+      color: var(--trick);
+      border-bottom: calc(var(--cq) * 0.25) solid currentColor;
+      padding-bottom: calc(var(--cq) * 0.3);
+    }
+    .card-title {
+      margin: calc(var(--cq) * 1.2) 0 0;
+      font-weight: 700;
+      font-size: calc(var(--cq) * 7.6);
+      line-height: 1.1;
+    }
+    .card-title .tr { color: var(--trick); }
+    .card-title .tw { color: var(--wind); }
+    .card-title .vs { font-size: 0.55em; color: var(--ink-soft); margin: 0 0.3em; }
+    .card-sub { margin-top: calc(var(--cq) * 1); font-size: calc(var(--cq) * 3.1); color: var(--ink-soft); }
+
+    .note {
+      align-items: flex-start;
+      text-align: left;
+      padding: 0 calc(var(--cq) * 3.2);
+      gap: calc(var(--cq) * 0.6);
+    }
+    .note h3 { margin: 0; font-size: calc(var(--cq) * 3.6); line-height: 1.15; }
+    .note h3 .who { margin-left: calc(var(--cq) * 1.2); }
+    .note .who { font-family: var(--sans); font-size: calc(var(--cq) * 2.2); font-weight: 500; color: var(--ink-soft); }
+    .note.tr h3 { color: var(--trick); }
+    .note.tw h3 { color: var(--wind); }
+    .note ul { margin: calc(var(--cq) * 0.6) 0 0; padding: 0; list-style: none; }
+    .note li {
+      position: relative;
+      padding-left: calc(var(--cq) * 2.6);
+      font-size: calc(var(--cq) * 2.8);
+      line-height: 1.45;
+    }
+    .note li::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--cq) * 0.3);
+      top: 0.62em;
+      width: calc(var(--cq) * 1.1);
+      height: calc(var(--cq) * 1.1);
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.6;
+    }
+    .note li.risk { color: var(--ink-soft); }
+
+    /* ===== 說明文字（在畫桌上） ===== */
+    .caption {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+    }
+    .caption h2 {
+      margin: 0 0 6px;
+      font-family: var(--hand);
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+    .caption p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--desk-muted);
+    }
+    .caption .format {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--desk-text);
+      border: 1px solid rgba(235, 228, 212, 0.35);
+      border-radius: 999px;
+      padding: 2px 12px;
+    }
+
+    /* 手機才顯示的重點區 */
+    .mobile-notes { display: none; }
+
+    /* ===== 手機版 ===== */
+    @media (max-width: 640px) {
+      .page { padding: 28px 16px 40px; }
+      .masthead { margin-bottom: 20px; }
+      .thumbs { width: 100%; justify-content: space-between; gap: 8px; }
+      .thumb { flex: 1; }
+      .thumb-img { height: 56px; width: 100% !important; }
+
+      .piece { gap: 22px; }
+      .sheet-wrap { --tilt: 0deg !important; }
+
+      /* 封面：圖上只留標題，副標與標籤移到下方 */
+      .cover-copy { top: 10%; bottom: auto; width: 38%; }
+      .cover-copy h2 { font-size: calc(var(--cq) * 8.2); }
+      .cover-copy .vol { font-size: calc(var(--cq) * 2.4); }
+      .cover-copy .lede,
+      .cover-copy .stamps { display: none; }
+
+      /* 海報字級在手機寬度下仍可讀，維持原樣 */
+
+      /* 學習圖卡：框內只留標題與隊伍，條列移到圖下方 */
+      .note { align-items: center; text-align: center; gap: calc(var(--cq) * 1.2); }
+      .note h3 { font-size: calc(var(--cq) * 5.2); }
+      .note .who { font-size: calc(var(--cq) * 3.2); }
+      .note h3 .who { display: block; margin: calc(var(--cq) * 1) 0 0; }
+      .note ul { display: none; }
+
+      .mobile-notes {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+      }
+      .mobile-notes section {
+        background: rgba(235, 228, 212, 0.06);
+        border-left: 3px solid var(--c);
+        border-radius: 0 6px 6px 0;
+        padding: 12px 14px;
+      }
+      .mobile-notes h3 {
+        margin: 0 0 6px;
+        font-family: var(--hand);
+        font-size: 1.15rem;
+        color: var(--c-light);
+      }
+      .mobile-notes h3 small { font-family: var(--sans); font-size: 0.78rem; color: var(--desk-muted); margin-left: 6px; font-weight: 500; }
+      .mobile-notes ul { margin: 0; padding-left: 18px; }
+      .mobile-notes li { font-size: 0.92rem; line-height: 1.6; }
+      .mobile-notes li.risk { color: var(--desk-muted); }
+      .caption .cover-extra { display: flex; }
+    }
+
+    .cover-extra {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cover-extra .chips { display: flex; gap: 8px; }
+    .cover-extra .chips span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 4px;
+      border: 1.5px solid currentColor;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .piece.is-entering .sheet-wrap { animation: none; }
+      .thumb-img { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div>
+        <h1>VGC 手繪圖鑑</h1>
+        <p>用三張圖看懂雙打：場地、天氣、控速</p>
+      </div>
+      <nav class="thumbs" role="tablist" aria-label="選擇作品">
+        <button class="thumb" role="tab" id="tab-cover" aria-controls="piece-cover" data-piece="cover">
+          <img class="thumb-img wide" src="cover-rillaboom.jpg" alt="" />
+          <span>封面</span>
+        </button>
+        <button class="thumb" role="tab" id="tab-poster" aria-controls="piece-poster" data-piece="poster">
+          <img class="thumb-img tall" src="sun-vs-rain.jpg" alt="" />
+          <span>晴雨海報</span>
+        </button>
+        <button class="thumb" role="tab" id="tab-card" aria-controls="piece-card" data-piece="card">
+          <img class="thumb-img tall" src="trickroom-vs-tailwind.jpg" alt="" />
+          <span>控速圖卡</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 作品一：封面 16:9 -->
+      <figure class="piece piece-cover" id="piece-cover" role="tabpanel" aria-labelledby="tab-cover">
+        <div class="sheet-wrap">
+          <div class="sheet">
+            <img src="cover-rillaboom.jpg" width="2576" height="1438"
+                 alt="轟擂金剛猩在青草場地上敲鼓，熾焰咆哮虎在一旁備戰的水彩插圖" />
+            <div class="cover-copy">
+              <div>
+                <p class="vol">手繪圖鑑 第一冊</p>
+                <h2><span class="en">VGC</span><span>雙打</span><span>戰術指南</span></h2>
+              </div>
+              <div>
+              <p class="lede"><b>轟擂金剛猩</b>開<br />「青草場地」控場，<br /><b>熾焰咆哮虎</b>負責聯防輪轉。</p>
+              <div class="stamps">
+                <span class="stamp" style="color: var(--grass)">青草場地</span>
+                <span class="stamp" style="color: var(--sun)">聯防輪轉</span>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="format">16:9 封面</span>
+          <h2>VGC 雙打戰術攻略封面</h2>
+          <p>左邊留白放書名，右邊是轟擂金剛猩敲鼓展開青草場地，熾焰咆哮虎在旁邊準備換場。</p>
+          <div class="cover-extra">
+            <p>轟擂金剛猩開「青草場地」控場，熾焰咆哮虎負責聯防輪轉。</p>
+            <div class="chips">
+              <span style="color: #7fbf6e">青草場地</span>
+              <span style="color: #e98a62">聯防輪轉</span>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <!-- 作品二：海報 3:4 -->
+      <figure class="piece piece-poster" id="piece-poster" role="tabpanel" aria-labelledby="tab-poster" hidden>
+        <div class="sheet-wrap">
+          <div class="sheet">
+            <img src="sun-vs-rain.jpg" width="1792" height="2400"
+                 alt="左半邊噴火龍與煤炭龜在烈日下，右半邊大嘴鷗與巨沼怪在暴雨中對峙的水彩海報" />
+            <div class="slot slot-top">
+              <h2 class="poster-title"><span class="sun">晴天</span><span class="vs">對</span><span class="rain">雨天</span></h2>
+              <div class="poster-sub">雙打天氣控場對決</div>
+            </div>
+            <div class="slot slot-bottom">
+              <div class="duel">
+                <div class="side sun">
+                  <div class="slogan">烈日炙烤<br />火系爆發</div>
+                  <div class="pair">噴火龍 × 煤炭龜</div>
+                </div>
+                <div class="split" aria-hidden="true"></div>
+                <div class="side rain">
+                  <div class="slogan">暴雨傾盆<br />水系壓制</div>
+                  <div class="pair">大嘴鷗 × 巨沼怪</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="caption">
+          <span class="format">3:4 海報</span>
+          <h2>晴天 vs. 雨天 雙打對抗海報</h2>
+          <p>字只留主標和兩句口號，讓畫面左右的晴雨對比自己說話。</p>
+        </figcaption>
+      </figure>
+
+      <!-- 作品三：學習圖卡 3:4 -->
+      <figure class="piece piece-card" id="piece-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+        <div class="sheet-wrap">
+          <div class="sheet">
+            <img src="trickroom-vs-tailwind.jpg" width="1792" height="2400"
+                 alt="左半邊奇麒麟與噴火駝在扭曲的戲法空間裡，右半邊暴飛龍與風妖精乘著順風的水彩學習圖卡" />
+            <div class="slot slot-top">
+              <span class="card-tag">戰術機制學習卡</span>
+              <h2 class="card-title"><span class="tr">戲法空間</span><span class="vs">對</span><span class="tw">順風</span></h2>
+              <div class="card-sub">誰先動，由速度線決定</div>
+            </div>
+            <div class="slot slot-bl note tr">
+              <h3>戲法空間<span class="who">奇麒麟 × 噴火駝</span></h3>
+              <ul>
+                <li>5 回合內慢的先動</li>
+                <li class="risk">怕挑釁、被再開空間解除</li>
+              </ul>
+            </div>
+            <div class="slot slot-br note tw">
+              <h3>順風控速<span class="who">暴飛龍 × 風妖精</span></h3>
+              <ul>
+                <li>4 回合內我方速度翻倍</li>
+                <li class="risk">怕空間反轉、順風斷檔</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-notes">
+          <section style="--c: var(--trick); --c-light: #b79ad8">
+            <h3>戲法空間<small>奇麒麟 × 噴火駝</small></h3>
+            <ul>
+              <li>5 回合內慢的先動</li>
+              <li class="risk">怕挑釁、被再開空間解除</li>
+            </ul>
+          </section>
+          <section style="--c: var(--wind); --c-light: #7cc4a0">
+            <h3>順風控速<small>暴飛龍 × 風妖精</small></h3>
+            <ul>
+              <li>4 回合內我方速度翻倍</li>
+              <li class="risk">怕空間反轉、順風斷檔</li>
+            </ul>
+          </section>
+        </div>
+        <figcaption class="caption">
+          <span class="format">3:4 學習圖卡</span>
+          <h2>戲法空間 vs. 順風 學習圖卡</h2>
+          <p>兩種控速並排比較：各自怎麼搶先手、又會被什麼破解，給剛接觸雙打的人看。</p>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
+
+  <script>
+    // 舊版瀏覽器不支援 cqw 時，改用腳本算出每張畫布寬度的 1%
+    if (!(window.CSS && CSS.supports('width', '1cqw'))) {
+      const fit = (el) => el.style.setProperty('--cq', (el.clientWidth / 100) + 'px');
+      const ro = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => fit(e.target))) : null;
+      document.querySelectorAll('.sheet').forEach((el) => { fit(el); ro && ro.observe(el); });
+      window.addEventListener('resize', () => document.querySelectorAll('.sheet').forEach(fit));
+    }
+
+    const pieces = ['cover', 'poster', 'card'];
+    const tabs = [...document.querySelectorAll('.thumb')];
+
+    function show(id, opts = {}) {
+      if (!pieces.includes(id)) id = 'cover';
+      pieces.forEach((key) => {
+        const el = document.getElementById('piece-' + key);
+        const on = key === id;
+        if (on && el.hidden && opts.animate) {
+          el.classList.remove('is-entering');
+          void el.offsetWidth;
+          el.classList.add('is-entering');
+        }
+        el.hidden = !on;
+      });
+      tabs.forEach((t) => {
+        const on = t.dataset.piece === id;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('#piece-' + id + ' .sheet').forEach((el) => {
+        if (!(window.CSS && CSS.supports('width', '1cqw'))) el.style.setProperty('--cq', (el.clientWidth / 100) + 'px');
+      });
+      if (opts.updateHash) history.replaceState(null, '', '#' + id);
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(tab.dataset.piece, { animate: true, updateHash: true }));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        show(next.dataset.piece, { animate: true, updateHash: true });
+      });
+    });
+
+    window.addEventListener('hashchange', () => show(location.hash.slice(1), { animate: true }));
+    show(location.hash.slice(1));
+  </script>
+</body>
+</html>
